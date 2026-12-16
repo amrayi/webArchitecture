@@ -1,0 +1,14 @@
+{
+  "uid": "nginx-overview",
+  "title": "nginx overview",
+  "refresh": "5s",
+  "time": { "from": "now-15m", "to": "now" },
+  "panels": [
+    { "id": 1, "title": "Requests per second", "type": "timeseries",
+      "gridPos": { "x": 0, "y": 0, "w": 12, "h": 8 },
+      "targets": [ { "refId": "A", "expr": "rate(nginx_http_requests_total[1m])" } ] },
+    { "id": 2, "title": "Active connections", "type": "timeseries",
+      "gridPos": { "x": 12, "y": 0, "w": 12, "h": 8 },
+      "targets": [ { "refId": "A", "expr": "nginx_connections_active" } ] }
+  ]
+}

@@ -115,3 +115,13 @@ sed -e 's#/home/amrayi/Desktop/project/nginx/webArchitecture#/project#g' \
 ```
 
 > This is a learning project and is not hardened for production use.
+## Monitoring
+
+```bash
+docker compose -f compose.yaml -f compose.monitoring.yaml up -d
+```
+
+- Grafana: http://localhost:3000 (admin / admin), dashboard "nginx overview"
+- Prometheus: http://localhost:9090
+
+![Grafana dashboard](docs/grafana.png)
