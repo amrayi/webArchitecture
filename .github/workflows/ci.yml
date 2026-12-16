@@ -29,3 +29,22 @@ jobs:
       - name: Show logs on failure
         if: failure()
         run: docker compose logs
+
+  publish:
+    needs: test
+    if: github.event_name == 'push' && github.ref_name == github.event.repository.default_branch
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      packages: write
+    steps:
+      - uses: actions/checkout@v5
+
+      - name: Build and push image
+        env:
+          TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          IMAGE="ghcr.io/${GITHUB_REPOSITORY,,}/nginx"
+          echo "$TOKEN" | docker login ghcr.io -u "$GITHUB_ACTOR" --password-stdin
+          docker build -f docker/Dockerfile -t "$IMAGE:latest" -t "$IMAGE:$GITHUB_SHA" .
+          docker push --all-tags "$IMAGE"
