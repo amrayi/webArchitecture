@@ -110,6 +110,7 @@ sed -e 's#/home/amrayi/Desktop/project/nginx/webArchitecture#/project#g' \
     -e 's#127.0.0.1:500\([123]\)#backend\1:5000#' \
     -e 's#/var/log/nginx/project_access.log#/dev/stdout#' \
     -e 's#/var/log/nginx/project_error.log#/dev/stderr#' \
+    -e 's#listen 127.0.0.1:8081;#listen 8081;#' \
     conf/mysite.conf > docker/default.conf
 ```
 
