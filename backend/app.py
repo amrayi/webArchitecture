@@ -1,4 +1,5 @@
 import json
+import socket
 import os
 import sys
 from http.server import BaseHTTPRequestHandler, HTTPServer
@@ -11,6 +12,7 @@ class Handler(BaseHTTPRequestHandler):
         body = json.dumps({
             "message": "hello from backend",
             "port": PORT,
+            "server": socket.gethostname(),
             "pid": os.getpid(),
             "path": self.path,
             "client_ip_seen": self.client_address[0],
@@ -28,4 +30,4 @@ class Handler(BaseHTTPRequestHandler):
 
 if __name__ == "__main__":
     print(f"backend listening on 127.0.0.1:{PORT}")
-    HTTPServer(("127.0.0.1", PORT), Handler).serve_forever()
+    HTTPServer((os.getenv("HOST", "127.0.0.1"), PORT), Handler).serve_forever()
