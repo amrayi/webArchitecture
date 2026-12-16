@@ -1,0 +1,19 @@
+services:
+  backend1: &backend
+    image: python:3.12-alpine
+    command: python -u /app/app.py 5000
+    environment:
+      HOST: 0.0.0.0
+    volumes:
+      - ./backend:/app:ro
+  backend2: *backend
+  backend3: *backend
+
+  nginx:
+    image: ghcr.io/amrayi/webarchitecture/nginx:latest
+    ports:
+      - "127.0.0.1:8080:8080"
+      - "127.0.0.1:8443:8443"
+    volumes:
+      - ./certs:/project/certs:ro
+    depends_on: [backend1, backend2, backend3]

@@ -1,5 +1,7 @@
 # Web Architecture with nginx
 
+![CI](https://github.com/amrayi/webArchitecture/actions/workflows/ci.yml/badge.svg)
+
 A hands-on project that grows an nginx setup step by step, from a static site to a load-balanced, cached, rate-limited HTTPS reverse proxy.
 
 ```
